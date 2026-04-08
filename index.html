@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-commerce Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>My E-commerce Store</h2>
+    <a href="cart.html">Cart</a>
+    <a href="login.html">Login</a>
+</header>
+
+<div class="container" id="products"></div>
+
+<script>
+const products = [
+    {id:1, name:"Headphone", price:1200},
+    {id:2, name:"Watch", price:800},
+    {id:3, name:"Shoes", price:1500},
+    {id:4, name:"Bag", price:900}
+];
+
+const container = document.getElementById("products");
+
+products.forEach(p=>{
+    container.innerHTML += `
+        <div class="card">
+            <h3>${p.name}</h3>
+            <p>₹${p.price}</p>
+            <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+    `;
+});
+
+function addToCart(id){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(products.find(p=>p.id===id));
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart!");
+}
+</script>
+
+</body>
+</html>
